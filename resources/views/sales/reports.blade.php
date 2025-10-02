@@ -13,7 +13,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 mb-8">
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center">
-                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                <div class="p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-calendar-day text-xl"></i>
                 </div>
                 <div class="ml-4">
@@ -25,7 +25,7 @@
         
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center">
-                <div class="p-3 rounded-full bg-green-100 text-green-600">
+                <div class="p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-calendar-week text-xl"></i>
                 </div>
                 <div class="ml-4">
@@ -37,7 +37,7 @@
         
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center">
-                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                <div class="p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-calendar-alt text-xl"></i>
                 </div>
                 <div class="ml-4">
@@ -49,7 +49,7 @@
         
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center">
-                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                <div class="p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-calendar text-xl"></i>
                 </div>
                 <div class="ml-4">
@@ -61,7 +61,7 @@
         
         <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center">
-                <div class="p-3 rounded-full bg-indigo-100 text-indigo-600">
+                <div class="p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-coins text-xl"></i>
                 </div>
                 <div class="ml-4">
@@ -111,13 +111,13 @@
         <div class="bg-white rounded-lg shadow p-6">
             <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
             <div class="space-y-3">
-                <a href="{{ route('sales.index') }}" class="block w-full bg-blue-600 text-white text-center py-3 rounded-lg hover:bg-blue-700">
+                <a href="{{ route('sales.index') }}" class="block w-full text-white text-center py-3 rounded-lg" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                     <i class="fas fa-plus mr-2"></i>Make New Sale
                 </a>
-                <a href="{{ route('products.index') }}" class="block w-full bg-green-600 text-white text-center py-3 rounded-lg hover:bg-green-700">
+                <a href="{{ route('products.index') }}" class="block w-full text-white text-center py-3 rounded-lg" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                     <i class="fas fa-boxes mr-2"></i>Manage Inventory
                 </a>
-                <a href="{{ route('products.create') }}" class="block w-full bg-purple-600 text-white text-center py-3 rounded-lg hover:bg-purple-700">
+                <a href="{{ route('products.create') }}" class="block w-full text-white text-center py-3 rounded-lg" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                     <i class="fas fa-plus-circle mr-2"></i>Add New Product
                 </a>
             </div>

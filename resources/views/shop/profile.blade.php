@@ -80,7 +80,7 @@
                 </div>
             </div>
             
-            <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-200">
+            <button type="submit" class="text-white px-6 py-3 rounded-lg transition duration-200" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                 Update Profile
             </button>
         </form>

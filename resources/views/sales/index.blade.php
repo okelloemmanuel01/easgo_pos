@@ -5,38 +5,38 @@
 @section('content')
 <div class="p-8">
     <div class="mb-6">
-        <h1 class="text-3xl font-bold text-gray-800 dark:text-white">Sales Management</h1>
-        <p class="text-gray-600 dark:text-gray-400">Process sales and manage transactions</p>
+        <h1 class="text-3xl font-bold text-gray-800">Sales Management</h1>
+        <p class="text-gray-600">Process sales and manage transactions</p>
     </div>
     
     <!-- Quick Sale Form -->
-    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/20 p-8 mb-8 card-hover transition-all duration-300">
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-8 mb-8 card-hover">
         <div class="flex items-center mb-6">
-            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mr-4" style="background: #8586ab;">
                 <i class="fas fa-shopping-cart text-white text-xl"></i>
             </div>
             <div>
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Quick Sale</h2>
-                <p class="text-gray-600 dark:text-gray-400">Process customer transactions</p>
+                <h2 class="text-2xl font-bold text-gray-800">Quick Sale</h2>
+                <p class="text-gray-600">Process customer transactions</p>
             </div>
         </div>
         <form method="POST" action="{{ route('sales.store') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="saleForm">
             @csrf
             <div>
-                <label for="product_search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search Product</label>
+                <label for="product_search" class="block text-sm font-medium text-gray-700 mb-2">Search Product</label>
                 <input type="text" id="product_search" placeholder="Type product name..." 
-                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400">
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
                 <input type="hidden" id="product_id" name="product_id" required>
-                <div id="product_results" class="mt-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg hidden max-h-60 overflow-y-auto"></div>
+                <div id="product_results" class="mt-2 bg-white border border-gray-300 rounded-lg shadow-lg hidden max-h-60 overflow-y-auto"></div>
                 @error('product_id')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>
             
             <div>
-                <label for="quantity" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Quantity</label>
+                <label for="quantity" class="block text-sm font-medium text-gray-700 mb-2">Quantity</label>
                 <input type="number" id="quantity" name="quantity" min="1" 
-                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                        required>
                 @error('quantity')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -44,9 +44,9 @@
             </div>
             
             <div>
-                <label for="unit_price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Unit Price</label>
+                <label for="unit_price" class="block text-sm font-medium text-gray-700 mb-2">Unit Price</label>
                 <input type="number" id="unit_price" name="unit_price" step="0.01" min="0" 
-                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
                        required>
                 @error('unit_price')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -54,7 +54,7 @@
             </div>
             
             <div class="flex items-end">
-                <button type="button" onclick="showCashModal()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 font-semibold shadow-lg">
+                <button type="button" onclick="showCashModal()" class="w-full text-white py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                     <i class="fas fa-check-circle mr-2"></i>
                     Process Sale
                 </button>
@@ -65,44 +65,44 @@
 
     
     <!-- Sales History -->
-    <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/20 card-hover transition-all duration-300">
-        <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 card-hover">
+        <div class="p-6 border-b border-gray-100">
             <div class="flex items-center">
-                <div class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg flex items-center justify-center mr-3">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center mr-3" style="background: #8586ab;">
                     <i class="fas fa-history text-white"></i>
                 </div>
                 <div>
-                    <h2 class="text-xl font-bold text-gray-800 dark:text-white">Sales History</h2>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Recent transactions</p>
+                    <h2 class="text-xl font-bold text-gray-800">Sales History (Last 30 Days)</h2>
+                    <p class="text-sm text-gray-600">Recent transactions</p>
                 </div>
             </div>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full min-w-full">
-                <thead class="bg-gray-50 dark:bg-gray-700">
+                <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Product</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Quantity</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Unit Price</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Total</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Profit</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Date</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Actions</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Quantity</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Unit Price</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Profit</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200 dark:divide-gray-600">
+                <tbody class="divide-y divide-gray-200">
                     @foreach($sales as $sale)
                         <tr>
-                            <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">{{ $sale->product->name }}</td>
-                            <td class="px-6 py-4 text-gray-900 dark:text-white">{{ $sale->quantity }}</td>
-                            <td class="px-6 py-4 text-gray-900 dark:text-white">{{ currency($sale->unit_price) }}</td>
-                            <td class="px-6 py-4 text-gray-900 dark:text-white">{{ currency($sale->total_amount) }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-900">{{ $sale->product->name }}</td>
+                            <td class="px-6 py-4 text-gray-900">{{ $sale->quantity }}</td>
+                            <td class="px-6 py-4 text-gray-900">{{ currency($sale->unit_price) }}</td>
+                            <td class="px-6 py-4 text-gray-900">{{ currency($sale->total_amount) }}</td>
                             <td class="px-6 py-4">
                                 <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
                                     {{ currency($sale->profit) }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-gray-900 dark:text-white">{{ $sale->created_at->format('M d, Y H:i') }}</td>
+                            <td class="px-6 py-4 text-gray-900">{{ $sale->created_at->format('M d, Y H:i') }}</td>
                             <td class="px-6 py-4">
                                 <div class="flex space-x-2">
                                     <a href="{{ route('sales.edit', $sale) }}" class="text-blue-600 hover:text-blue-800">
@@ -154,7 +154,7 @@
         </div>
         
         <div class="flex gap-3">
-            <button onclick="processSaleWithCash()" class="flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700">
+            <button onclick="processSaleWithCash()" class="flex-1 text-white py-2 rounded" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                 <i class="fas fa-check mr-2"></i>Complete Sale
             </button>
             <button onclick="closeCashModal()" class="flex-1 bg-gray-500 text-white py-2 rounded hover:bg-gray-600">
@@ -208,7 +208,7 @@
         </div>
         
         <div class="flex gap-3">
-            <button onclick="printReceipt()" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+            <button onclick="printReceipt()" class="flex-1 text-white py-2 rounded" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                 <i class="fas fa-print mr-2"></i>Print Receipt
             </button>
             <button onclick="closeModal()" class="flex-1 bg-gray-500 text-white py-2 rounded hover:bg-gray-600">

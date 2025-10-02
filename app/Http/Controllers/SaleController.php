@@ -12,7 +12,8 @@ class SaleController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Auth::user()->shop->sales()->with('product');
+        $query = Auth::user()->shop->sales()->with('product')
+            ->where('created_at', '>=', now()->subMonth());
         
         if ($request->search) {
             $query->whereHas('product', function($q) use ($request) {
@@ -20,7 +21,7 @@ class SaleController extends Controller
             });
         }
 
-        $sales = $query->latest()->paginate(10);
+        $sales = $query->latest()->paginate(5);
         $products = Auth::user()->shop->products()->where('quantity', '>', 0)->get();
         
         return view('sales.index', compact('sales', 'products'));
@@ -141,7 +142,9 @@ class SaleController extends Controller
     public function profits()
     {
         $shop = Auth::user()->shop;
-        $sales = $shop->sales()->with('product')->latest()->paginate(20);
+        $sales = $shop->sales()->with('product')
+            ->where('created_at', '>=', now()->subMonth())
+            ->latest()->paginate(20);
         
         return view('sales.profits', compact('sales'));
     }

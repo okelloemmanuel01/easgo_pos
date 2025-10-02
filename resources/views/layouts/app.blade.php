@@ -83,21 +83,21 @@
 </head>
 <body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
     @php
-        $theme = auth()->user()->theme ?? 'blue';
+        $theme = auth()->user()->theme ?? 'purple';
         $themeColors = [
-            'blue' => 'bg-blue-800',
-            'green' => 'bg-green-800', 
-            'purple' => 'bg-purple-800',
-            'red' => 'bg-red-800',
-            'indigo' => 'bg-indigo-800',
-            'pink' => 'bg-pink-800'
+            'blue' => 'bg-[#8586ab]',
+            'green' => 'bg-[#8586ab]', 
+            'purple' => 'bg-[#8586ab]',
+            'red' => 'bg-[#8586ab]',
+            'indigo' => 'bg-[#8586ab]',
+            'pink' => 'bg-[#8586ab]'
         ];
     @endphp
     @auth
         @if(!request()->routeIs('shop.setup'))
             <div class="flex h-screen relative">
                 <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileMenu()" class="md:hidden fixed top-4 left-4 z-50 bg-{{ $theme }}-600 text-white p-3 rounded-lg shadow-lg">
+                <button onclick="toggleMobileMenu()" class="md:hidden fixed top-4 left-4 z-50 text-white p-3 rounded-lg shadow-lg" style="background: #8586ab;">
                     <i class="fas fa-bars"></i>
                 </button>
                 
@@ -117,42 +117,47 @@
                     
                     <nav class="space-y-2">
                         @if(auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('admin.dashboard') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('admin.dashboard') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-tachometer-alt"></i>
                                 <span>Dashboard</span>
                             </a>
                         @else
-                            <a href="{{ route('dashboard') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('dashboard') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('dashboard') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('dashboard') ? 'bg-black/20' : '' }}" style="--hover-bg: rgba(0,0,0,0.2);" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('dashboard') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-tachometer-alt"></i>
                                 <span>Dashboard</span>
                             </a>
-                            <a href="{{ route('products.index') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('products.*') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('products.index') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('products.*') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('products.*') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-boxes"></i>
                                 <span>Inventory</span>
                             </a>
-                            <a href="{{ route('sales.index') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('sales.*') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('sales.index') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('sales.*') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('sales.*') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-cash-register"></i>
                                 <span>Sales</span>
                             </a>
-                            <a href="{{ route('sales.reports') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('sales.reports') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('sales.reports') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('sales.reports') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('sales.reports') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-chart-line"></i>
                                 <span>Reports</span>
                             </a>
-                            <a href="{{ route('sales.profits') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('sales.profits') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('sales.profits') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('sales.profits') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('sales.profits') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-coins"></i>
                                 <span>Profits</span>
                             </a>
-                            <a href="{{ route('shop.profile') }}" class="flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 {{ request()->routeIs('shop.profile') ? 'bg-' . $theme . '-700' : '' }}">
+                            <a href="{{ route('shop.profile') }}" class="flex items-center space-x-3 p-3 rounded transition-colors {{ request()->routeIs('shop.profile') ? 'bg-black/20' : '' }}" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='{{ request()->routeIs('shop.profile') ? 'rgba(0,0,0,0.2)' : 'transparent' }}'">
                                 <i class="fas fa-store"></i>
                                 <span>Profile</span>
                             </a>
                         @endif
                     </nav>
                     
-                    <div class="absolute bottom-4 left-4 right-4">
+                    <div class="absolute bottom-4 left-4 right-4 space-y-3">
+                        <div class="text-center text-xs text-white/70 border-t border-white/20 pt-3">
+                            <p class="font-semibold">Code-Div</p>
+                            <p>codediv29@gmail.com</p>
+                            <p>0762910601</p>
+                        </div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-                            <button type="submit" class="w-full flex items-center space-x-3 p-3 rounded hover:bg-{{ $theme }}-700 text-left">
+                            <button type="submit" class="w-full flex items-center space-x-3 p-3 rounded transition-colors text-left" onmouseover="this.style.backgroundColor='rgba(0,0,0,0.2)'" onmouseout="this.style.backgroundColor='transparent'">
                                 <i class="fas fa-sign-out-alt"></i>
                                 <span>Logout</span>
                             </button>

@@ -10,28 +10,14 @@
             <p class="text-gray-600">Welcome back, {{ auth()->user()->name }}</p>
         </div>
         
-        <!-- Theme Selector for Users -->
-        <div class="bg-white/80 backdrop-blur-sm rounded-xl shadow-lg border border-white/20 p-4">
-            <form method="POST" action="{{ route('user.theme') }}" class="flex items-center gap-3">
-                @csrf
-                <label class="text-sm font-medium text-gray-700">Theme:</label>
-                <select name="theme" onchange="this.form.submit()" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-sm">
-                    <option value="blue" {{ (auth()->user()->theme ?? 'blue') == 'blue' ? 'selected' : '' }}>Blue</option>
-                    <option value="green" {{ (auth()->user()->theme ?? 'blue') == 'green' ? 'selected' : '' }}>Green</option>
-                    <option value="purple" {{ (auth()->user()->theme ?? 'blue') == 'purple' ? 'selected' : '' }}>Purple</option>
-                    <option value="red" {{ (auth()->user()->theme ?? 'blue') == 'red' ? 'selected' : '' }}>Red</option>
-                    <option value="indigo" {{ (auth()->user()->theme ?? 'blue') == 'indigo' ? 'selected' : '' }}>Indigo</option>
-                    <option value="pink" {{ (auth()->user()->theme ?? 'blue') == 'pink' ? 'selected' : '' }}>Pink</option>
-                </select>
-            </form>
-        </div>
+
     </div>
     
     <!-- Stats Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-6 mb-8">
+    <div class="grid grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-6 mb-8">
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-blue-100 text-blue-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-boxes text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -43,7 +29,7 @@
         
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-green-100 text-green-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-cubes text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -55,7 +41,7 @@
         
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-yellow-100 text-yellow-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-dollar-sign text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -67,7 +53,7 @@
         
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-purple-100 text-purple-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-cash-register text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -79,7 +65,7 @@
         
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-red-100 text-red-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-chart-line text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -91,7 +77,7 @@
         
         <div class="bg-white rounded-lg shadow p-4 lg:p-6">
             <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-indigo-100 text-indigo-600">
+                <div class="p-2 lg:p-3 rounded-full text-white" style="background: #8586ab;">
                     <i class="fas fa-coins text-lg lg:text-xl"></i>
                 </div>
                 <div class="ml-3 lg:ml-4">
@@ -105,7 +91,7 @@
     <!-- Quick Sale Section -->
     <div class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 p-4 lg:p-8 mb-8 card-hover">
         <div class="flex items-center mb-4 lg:mb-6">
-            <div class="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-xl flex items-center justify-center mr-3 lg:mr-4">
+            <div class="w-10 h-10 lg:w-12 lg:h-12 rounded-xl flex items-center justify-center mr-3 lg:mr-4" style="background: #8586ab;">
                 <i class="fas fa-shopping-cart text-white text-lg lg:text-xl"></i>
             </div>
             <div>
@@ -139,7 +125,7 @@
             </div>
             
             <div class="flex items-end">
-                <button type="button" onclick="showDashboardCashModal()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 font-semibold shadow-lg">
+                <button type="button" onclick="showDashboardCashModal()" class="w-full text-white py-3 rounded-xl transition-all duration-300 font-semibold shadow-lg" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                     <i class="fas fa-check-circle mr-2"></i>
                     Process Sale
                 </button>
@@ -228,7 +214,7 @@
         </div>
         
         <div class="flex gap-3">
-            <button onclick="processDashboardSaleWithCash()" class="flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700">
+            <button onclick="processDashboardSaleWithCash()" class="flex-1 text-white py-2 rounded" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                 <i class="fas fa-check mr-2"></i>Complete Sale
             </button>
             <button onclick="closeDashboardCashModal()" class="flex-1 bg-gray-500 text-white py-2 rounded hover:bg-gray-600">
@@ -282,7 +268,7 @@
         </div>
         
         <div class="flex gap-3">
-            <button onclick="printDashboardReceipt()" class="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+            <button onclick="printDashboardReceipt()" class="flex-1 text-white py-2 rounded" style="background: #8586ab;" onmouseover="this.style.background='#7a7b9f'" onmouseout="this.style.background='#8586ab'">
                 <i class="fas fa-print mr-2"></i>Print Receipt
             </button>
             <button onclick="closeDashboardReceiptModal()" class="flex-1 bg-gray-500 text-white py-2 rounded hover:bg-gray-600">
